@@ -1,7 +1,7 @@
 #include "../include/httpclient.h"
 #include <assert.h>
-#include <stdlib.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 void test_get_response_code() {
@@ -16,8 +16,9 @@ void test_get_response_code() {
 
 void test_get_header() {
   // Test a valid header line
-  char *valid_response = "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n";
-  
+  char *valid_response =
+      "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n";
+
   HTTPResponse *response = malloc(sizeof(HTTPResponse));
   response->body = malloc(sizeof(char) * 50);
   parse_response(valid_response, response);
@@ -30,7 +31,8 @@ void test_get_header() {
 
 void test_parse_response() {
   // Test parsing a valid HTTP response string
-  char *valid_response_str = "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\nHello, World!";
+  char *valid_response_str =
+      "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\nHello, World!";
   HTTPResponse *buffer = malloc(sizeof(HTTPResponse));
   buffer->body = malloc(sizeof(char) * 100);
   parse_response(valid_response_str, buffer);
@@ -39,7 +41,8 @@ void test_parse_response() {
   assert(strcmp(buffer->body, "Hello, World!") == 0);
 
   // Parse another response with same buffer
-  char *another_valid_response_str = "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\nThis is Valid";
+  char *another_valid_response_str =
+      "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\nThis is Valid";
   parse_response(another_valid_response_str, buffer);
   KeyValue *kv = (KeyValue *)getfromindex(buffer->headers, 0);
   assert(strcmp(kv->key, "Content-Type") == 0);
@@ -55,7 +58,8 @@ void test_parse_response() {
   assert(parse_response(NULL, buffer) == NULL);
 
   // Test parsing a response with an invalid response code (should return NULL)
-  char *invalid_code_response_str = "HTTP/1.1 InvalidCode OK\r\n\r\nHello, World!";
+  char *invalid_code_response_str =
+      "HTTP/1.1 InvalidCode OK\r\n\r\nHello, World!";
   assert(parse_response(invalid_code_response_str, buffer) == NULL);
 
   // Test parsing a response without buffer

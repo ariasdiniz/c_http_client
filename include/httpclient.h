@@ -48,7 +48,8 @@ void *addtolist(struct LinkedList *list, void *value);
 
   @param list A pointer to a LinkedList.
   @param index An integer representing the index.
-  @returns Returns a pointer to the value of the index. return (void *)-1 in case of error.
+  @returns Returns a pointer to the value of the index. return (void *)-1 in
+  case of error.
 */
 void *getfromindex(struct LinkedList *list, int index);
 
@@ -120,12 +121,12 @@ typedef struct HTTPResponse {
   int status;
 } HTTPResponse;
 
-
 /**
  * @brief Parses the entire HTTP response and returns an HTTPResponse structure.
  *
  * @param response The raw HTTP response string to be parsed.
- * @return An HTTPResponse structure containing parsed information, or NULL on error.
+ * @return An HTTPResponse structure containing parsed information, or NULL on
+ * error.
  */
 HTTPResponse *parse_response(char *response, HTTPResponse *response_buffer);
 
@@ -141,20 +142,24 @@ int destroy_response(HTTPResponse *response);
  * @brief Parses an HTTPRequest structure and returns an HTTP request string.
  *
  * @param request The HTTPRequest structure to be parsed.
- * @return A dynamically allocated string representing the entire HTTP request, or NULL on error.
+ * @return A dynamically allocated string representing the entire HTTP request,
+ * or NULL on error.
  */
 char *parse_request(HTTPRequest *request);
 
 /**
- * @brief Sends an HTTP request to a specified server and port using a TCP socket.
+ * @brief Sends an HTTP request to a specified server and port using a TCP
+ * socket.
  *
  * @param request The HTTPRequest structure containing the request information.
  * @param host The server's IP address or hostname.
  * @param port The port number on which the server is listening.
  * @param use_ssl Boolean indicating whether SSL/TLS should be used.
  * @param response_buffer An optional HTTPResponse struct to be used as buffer.
- * @return An HTTPResponse structure containing the parsed response, or NULL on error.
+ * @return An HTTPResponse structure containing the parsed response, or NULL on
+ * error.
  */
-HTTPResponse *shttp(HTTPRequest *request, char *host, unsigned int port, int use_ssl, HTTPResponse *response_buffer);
+HTTPResponse *shttp(HTTPRequest *request, char *host, unsigned int port,
+                    int use_ssl, HTTPResponse *response_buffer);
 
 #endif // _ARIA_HTTP_CLIENT_H
